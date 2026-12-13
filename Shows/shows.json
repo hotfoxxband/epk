@@ -1,5 +1,20 @@
 [    
-
+    {
+      "name": "Festival da Interc. 3",
+      "place": "Aveiro, Portugal",
+      "date": "2026-09-27",
+      "time": "16:30",
+      "image": "Images/Shows/interc3.jpg",
+      "link": "https://www.instagram.com/p/DeKoAv8EbGc/"
+    },
+    {
+      "name": "Casa Artista Amador",
+      "place": "Famalicão, Portugal",
+      "date": "2026-03-28",
+      "time": "21:30",
+      "image": "Images/Shows/caa.jpg",
+      "link": "https://www.instagram.com/p/DWfCkmkDIPP/"
+    },
     {
       "name": "Rossio",
       "place": "Aveiro, Portugal",
@@ -40,7 +55,7 @@
       "place": "Aveiro, Portugal",
       "date": "2025-09-13",
       "time": "22:00",
-      "image": "Images/Shows/casapina.png",
+      "image": "Images/Shows/casapina.jpg",
       "link": ""
     },
   {
