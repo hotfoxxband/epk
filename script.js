@@ -392,6 +392,45 @@ document.addEventListener("DOMContentLoaded", function () {
     function reloadWithLanguage(language) {
       // Save the selected language in localStorage
       localStorage.setItem('preferredLanguage', language);
+      document.documentElement.lang = language;
+
+      const staticTranslations = {
+        en: {
+          videoFallback: "Your browser does not support the video tag.",
+          spotify: "Höt Föxx on Spotify",
+          youtube: "Höt Föxx on YouTube",
+          previousImage: "Previous image",
+          nextImage: "Next image"
+        },
+        pt: {
+          videoFallback: "O seu navegador não suporta a etiqueta de vídeo.",
+          spotify: "Höt Föxx no Spotify",
+          youtube: "Höt Föxx no YouTube",
+          previousImage: "Imagem anterior",
+          nextImage: "Imagem seguinte"
+        },
+        es: {
+          videoFallback: "Tu navegador no admite la etiqueta de vídeo.",
+          spotify: "Höt Föxx en Spotify",
+          youtube: "Höt Föxx en YouTube",
+          previousImage: "Imagen anterior",
+          nextImage: "Imagen siguiente"
+        }
+      };
+      const strings = staticTranslations[language] || staticTranslations.en;
+      const videoFallback = document.getElementById("video-fallback");
+      const spotifyContact = document.getElementById("spotify-contact");
+      const youtubeContact = document.getElementById("youtube-contact");
+      if (videoFallback) videoFallback.textContent = strings.videoFallback;
+      if (spotifyContact) spotifyContact.textContent = ` ${strings.spotify} `;
+      if (youtubeContact) youtubeContact.textContent = ` ${strings.youtube} `;
+      document.querySelector(".arrow.left")?.setAttribute("aria-label", strings.previousImage);
+      document.querySelector(".arrow.right")?.setAttribute("aria-label", strings.nextImage);
+
+      document.querySelectorAll(".language-menu a").forEach(link => {
+        const active = link.getAttribute("data-lang") === language;
+        link.setAttribute("aria-current", active ? "true" : "false");
+      });
     
       // Reload translations for all elements with data-translation attributes
       document.querySelectorAll('[data-translation]').forEach(element => {
@@ -403,11 +442,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("DOMContentLoaded", function () {
       const selectedLanguage = localStorage.getItem('preferredLanguage') || 'en'; // Default to English
-    
-      // Automatically load translations for elements with data-translation attributes
-      document.querySelectorAll('[data-translation]').forEach(element => {
-        const jsonFile = element.getAttribute('data-translation');
-        const elementId = element.id;
-        loadTranslation(jsonFile, elementId, selectedLanguage);
-      });
+      reloadWithLanguage(selectedLanguage);
     });

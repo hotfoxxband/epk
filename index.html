@@ -61,10 +61,13 @@
 
   <div class="language-menu">
     <a href="#" data-lang="pt">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_Portugal.svg" alt="Portuguese Flag" class="flag">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_Portugal.svg" alt="Portuguese flag" class="flag">
     </a>
     <a href="#" data-lang="en">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg" alt="English Flag" class="flag">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg" alt="English flag" class="flag">
+    </a>
+    <a href="#" data-lang="es">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Flag_of_Spain.svg" alt="Spanish flag" class="flag">
     </a>
   </div>
   
@@ -80,7 +83,7 @@
       <div class="video-background">
         <video autoplay loop muted playsinline>
           <source src="Homepage_video/C0119.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
+          <span id="video-fallback">Your browser does not support the video tag.</span>
         </video>
       </div>
 
@@ -239,12 +242,12 @@
           </p>
           <p>
             <i class="bi bi-spotify contacts-icons"></i> 
-            <a href="https://open.spotify.com/artist/3t7PtynUt19RkjwoUvt9CX" target="_blank" class="contacts-info"> Höt Föxx on Spotify </a>
+            <a href="https://open.spotify.com/artist/3t7PtynUt19RkjwoUvt9CX" target="_blank" class="contacts-info" id="spotify-contact"> Höt Föxx on Spotify </a>
           </p>
           <!-- YouTube Contact -->
           <p>
             <i class="bi bi-youtube contacts-icons"></i> 
-            <a href="https://www.youtube.com/@H%C3%B6t_F%C3%B6xx" target="_blank" class="contacts-info"> Höt Föxx on YouTube </a>
+            <a href="https://www.youtube.com/@H%C3%B6t_F%C3%B6xx" target="_blank" class="contacts-info" id="youtube-contact"> Höt Föxx on YouTube </a>
           </p>
       </div>
     </section>
