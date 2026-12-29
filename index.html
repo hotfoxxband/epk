@@ -47,6 +47,7 @@
         <a class="nav-icon scroll-to-section" id="menu-shows" data-translation="Menu/shows.json" data-target=".shows-section"></a>
         <a class="nav-icon scroll-to-section" id="menu-photos" data-translation="Menu/photos.json" data-target=".gallery-section"></a>
         <a class="nav-icon scroll-to-section" id="menu-videos" data-translation="Menu/videos.json" data-target=".video-section"></a>
+        <a class="nav-icon scroll-to-section" id="menu-booking" data-translation="Menu/booking.json" data-target=".booking-section"></a>
         <a class="nav-icon scroll-to-section" id="menu-contact" data-translation="Menu/contact.json" data-target=".contacts-section"></a>
       </div>
       </div>
@@ -219,6 +220,49 @@
       </div>
     </section>
 
+    <section id="booking" class="container-section booking-section">
+      <div class="image-align">
+        <img src="Images/Backgrounds/Booking.jpg" class="image-animate" alt="Booking" id="booking-image" />
+        <div class="gradient booking-gradient"></div>
+      </div>
+      <div class="section-content">
+        <h2 class="title" id="booking_title" data-translation="Booking/title.json"></h2>
+        <div class="scroller" style="max-height: 200px">
+          <p>
+            <span id="booking-text" data-translation="Booking/text.json"></span>
+            <a id="booking-rider" class="booking-rider" data-translation="Booking/rider.json" href="Booking/rider_hot_foxx_en.pdf" target="_blank" rel="noopener noreferrer"></a>.
+          </p>
+        </div>
+        <div class="booking-card" id="booking-card">
+          <form class="booking-card-face booking-card-front" id="booking-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="63fa26ea-8782-432e-b919-11c42f8c0b99">
+            <input type="hidden" name="subject" value="Booking inquiry — Höt Föxx">
+            <input type="checkbox" name="botcheck" class="booking-honeypot" tabindex="-1" aria-hidden="true">
+
+            <div class="booking-field">
+              <label for="booking-name" data-booking-i18n="name">Name</label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="booking-field">
+              <label for="booking-email" data-booking-i18n="email">Email</label>
+              <input id="booking-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="booking-field booking-message-field">
+              <label for="booking-message" data-booking-i18n="message">Message</label>
+              <textarea id="booking-message" name="message" rows="3"></textarea>
+            </div>
+            <div class="h-captcha booking-captcha" data-captcha="true" data-theme="dark"></div>
+            <button class="booking-submit" type="submit" data-booking-i18n="send">Send</button>
+            <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="booking-card-face booking-card-back" aria-live="polite" aria-hidden="true">
+            <span class="booking-success-mark" aria-hidden="true">✓</span>
+            <p class="booking-success-text" id="booking-success-text" tabindex="-1">OK</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contacts" class="container-section contacts-section">
       <div class="image-align">
         <img src="Images/Backgrounds/Contacts.jpg" class="image-animate" alt="Contacts Image" id="contacts-image" style="opacity: 0" />
@@ -258,6 +302,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
   <script src="script.js"></script>
+  <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 
 </html>

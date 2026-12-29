@@ -1,0 +1,26 @@
+{
+  "en": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "captcha": "Please complete the hCaptcha challenge.",
+    "send": "Send",
+    "error": "Sorry, your message could not be sent. Please try again."
+  },
+  "pt": {
+    "name": "Nome",
+    "email": "E-mail",
+    "message": "Mensagem",
+    "captcha": "Conclua o desafio do hCaptcha.",
+    "send": "Enviar",
+    "error": "Não foi possível enviar a mensagem. Tente novamente."
+  },
+  "es": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "captcha": "Completa el desafío de hCaptcha.",
+    "send": "Enviar",
+    "error": "No se pudo enviar el mensaje. Inténtalo de nuevo."
+  }
+}

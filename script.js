@@ -389,6 +389,42 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => console.error(`Error loading ${jsonFile}:`, error));
     }
 
+    let bookingTranslationsPromise;
+
+    function getBookingTranslations() {
+      if (!bookingTranslationsPromise) {
+        bookingTranslationsPromise = fetch("Booking/form.json")
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(`Booking translations request failed (${response.status})`);
+            }
+            return response.json();
+          })
+          .catch(error => {
+            bookingTranslationsPromise = null;
+            throw error;
+          });
+      }
+
+      return bookingTranslationsPromise;
+    }
+
+    function loadBookingTranslations(language) {
+      getBookingTranslations()
+        .then(translations => {
+          if (document.documentElement.lang !== language) return;
+
+          const formTranslations = translations[language] || translations.en;
+          document.querySelectorAll("[data-booking-i18n]").forEach(element => {
+            const translationKey = element.getAttribute("data-booking-i18n");
+            if (formTranslations[translationKey]) {
+              element.textContent = formTranslations[translationKey];
+            }
+          });
+        })
+        .catch(error => console.error("Error loading Booking/form.json:", error));
+    }
+
     function reloadWithLanguage(language) {
       // Save the selected language in localStorage
       localStorage.setItem('preferredLanguage', language);
@@ -426,6 +462,13 @@ document.addEventListener("DOMContentLoaded", function () {
       if (youtubeContact) youtubeContact.textContent = ` ${strings.youtube} `;
       document.querySelector(".arrow.left")?.setAttribute("aria-label", strings.previousImage);
       document.querySelector(".arrow.right")?.setAttribute("aria-label", strings.nextImage);
+      loadBookingTranslations(language);
+      const bookingRider = document.getElementById("booking-rider");
+      if (bookingRider) {
+        bookingRider.href = language === "pt"
+          ? "Booking/rider_hot_foxx_pt.pdf"
+          : "Booking/rider_hot_foxx_en.pdf";
+      }
 
       document.querySelectorAll(".language-menu a").forEach(link => {
         const active = link.getAttribute("data-lang") === language;
@@ -439,6 +482,64 @@ document.addEventListener("DOMContentLoaded", function () {
         loadTranslation(jsonFile, elementId, language);
       });
     }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const bookingForm = document.getElementById("booking-form");
+      const bookingCard = document.getElementById("booking-card");
+      const bookingStatus = document.getElementById("booking-status");
+      const bookingSuccessFace = bookingCard.querySelector(".booking-card-back");
+      const bookingSuccessText = document.getElementById("booking-success-text");
+      const submitButton = bookingForm.querySelector(".booking-submit");
+
+      bookingForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        bookingStatus.textContent = "";
+
+        const captchaResponse = bookingForm.querySelector('textarea[name="h-captcha-response"]');
+        if (!captchaResponse?.value) {
+          try {
+            const translations = await getBookingTranslations();
+            const formTranslations = translations[document.documentElement.lang] || translations.en;
+            bookingStatus.textContent = formTranslations.captcha;
+          } catch (error) {
+            console.error("Error loading booking captcha translation:", error);
+            bookingStatus.textContent = "Please complete the hCaptcha challenge.";
+          }
+          return;
+        }
+
+        submitButton.disabled = true;
+        try {
+          const response = await fetch(bookingForm.action, {
+            method: "POST",
+            body: new FormData(bookingForm)
+          });
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || `Web3Forms request failed (${response.status})`);
+          }
+
+          bookingForm.setAttribute("aria-hidden", "true");
+          bookingForm.querySelectorAll("input, textarea, button").forEach(control => {
+            control.disabled = true;
+          });
+          bookingSuccessFace.removeAttribute("aria-hidden");
+          bookingCard.classList.add("is-success");
+          bookingSuccessText.focus();
+        } catch (error) {
+          console.error("Error sending booking inquiry:", error);
+          try {
+            const translations = await getBookingTranslations();
+            const formTranslations = translations[document.documentElement.lang] || translations.en;
+            bookingStatus.textContent = formTranslations.error;
+          } catch (translationError) {
+            console.error("Error loading booking error translation:", translationError);
+          }
+          submitButton.disabled = false;
+        }
+      });
+    });
 
     document.addEventListener("DOMContentLoaded", function () {
       const selectedLanguage = localStorage.getItem('preferredLanguage') || 'en'; // Default to English
