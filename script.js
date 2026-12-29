@@ -620,13 +620,6 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("DOMContentLoaded", function () {
       const button = document.getElementById("quick-press-download");
       const status = document.getElementById("quick-press-status");
-      const imagePaths = [
-        "Quick_press_guide/Gallery/horizontal_1.jpg",
-        "Quick_press_guide/Gallery/horizontal_2.jpg",
-        "Quick_press_guide/Gallery/logo_branco.png",
-        "Quick_press_guide/Gallery/vertical_1.jpg",
-        "Quick_press_guide/Gallery/vertical_2.jpg"
-      ];
 
       button.addEventListener("click", async function () {
         button.disabled = true;
@@ -647,6 +640,18 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!window.JSZip) {
             throw new Error("The ZIP generator is unavailable.");
           }
+
+          const galleryFiles = await fetchQuickPressJson("Quick_press_guide/gallery-manifest.json");
+          if (!Array.isArray(galleryFiles) || galleryFiles.length === 0 || galleryFiles.some(path =>
+            typeof path !== "string" ||
+            path.length === 0 ||
+            path.startsWith("/") ||
+            path.includes("\\") ||
+            path.split("/").some(segment => segment === "." || segment === "..")
+          )) {
+            throw new Error("The quick press gallery manifest is invalid or empty.");
+          }
+          const imagePaths = galleryFiles.map(path => `Quick_press_guide/Gallery/${path}`);
 
           const [bio, newsTitle, newsContent, ...images] = await Promise.all([
             fetchQuickPressJson("Bio/text.json"),
