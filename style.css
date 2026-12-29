@@ -1321,19 +1321,25 @@ button:hover {
 
 .quick-press-button {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px 0 14px;
   border: 1px solid #f21e37;
-  border-radius: 50%;
+  border-radius: 24px;
   background: rgba(0, 0, 0, 0.75);
   color: #f21e37;
-  font-size: 1.25rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.quick-press-label {
+  white-space: nowrap;
 }
 
 .quick-press-button:hover,
@@ -1347,36 +1353,10 @@ button:hover {
   opacity: 0.65;
 }
 
-.quick-press-button::after {
-  position: absolute;
-  left: calc(100% + 10px);
-  bottom: 50%;
-  padding: 8px 10px;
-  border: 1px solid #f21e37;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.9);
-  color: white;
-  content: attr(data-tooltip);
-  font-size: 0.8rem;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(-4px, 50%);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-}
-
-.quick-press-button:hover::after,
-.quick-press-button:focus-visible::after {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(0, 50%);
-}
-
 .quick-press-status {
   position: absolute;
-  left: calc(100% + 10px);
-  bottom: 0;
+  left: 0;
+  bottom: calc(100% + 8px);
   width: max-content;
   max-width: min(70vw, 360px);
   padding: 6px 8px;

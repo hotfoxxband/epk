@@ -1,0 +1,14 @@
+{
+  "en": {
+    "label": "Quick press guide",
+    "error": "Unable to prepare the quick press guide. Please try again."
+  },
+  "pt": {
+    "label": "Guia de imprensa",
+    "error": "Não foi possível preparar o guia de imprensa. Tente novamente."
+  },
+  "es": {
+    "label": "Guía de prensa",
+    "error": "No se pudo preparar la guía de prensa. Inténtalo de nuevo."
+  }
+}
