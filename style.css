@@ -941,6 +941,32 @@ button:hover {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Adds shadow for depth */
 }
 
+.gallery-download {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  border: 1px solid #f21e37;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #f21e37 !important;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-download:hover,
+.gallery-download:focus-visible {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.08);
+}
+
 .arrow {
   position: absolute;
   top: 50%;
@@ -1057,6 +1083,14 @@ button:hover {
 .news-item a:hover {
   background-color: #555;
   transform: scale(1.1);
+}
+
+.newsribbon .news-item a,
+.newsribbon .news-item a:visited,
+.newsribbon .news-item a:hover,
+.newsribbon .news-item a:active,
+.newsribbon .news-item a:focus {
+  color: white !important;
 }
 
 /* Vibration Keyframe Animation */

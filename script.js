@@ -240,6 +240,8 @@ window.addEventListener("load", function () {
 const images = ["Images/Gallery/1.jpg", "Images/Gallery/2.jpg", "Images/Gallery/3.jpg", "Images/Gallery/4.jpg", "Images/Gallery/5.jpg","Images/Gallery/6.png","Images/Gallery/7.png","Images/Gallery/8.png"];
 let index = 0;
 const galleryImage = document.getElementById("galleryImage");
+const galleryDownload = document.getElementById("gallery-download");
+galleryDownload.href = images[index];
 
 function adjustImageSize() {
     if (galleryImage.naturalWidth > galleryImage.naturalHeight) {
@@ -260,6 +262,7 @@ function changeImage(direction) {
         if (index < 0) index = images.length - 1;
         
         galleryImage.src = images[index];
+        galleryDownload.href = images[index];
         galleryImage.onload = () => {
             galleryImage.style.opacity = 1;
             adjustImageSize();
