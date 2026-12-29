@@ -439,21 +439,27 @@ document.addEventListener("DOMContentLoaded", function () {
           spotify: "Höt Föxx on Spotify",
           youtube: "Höt Föxx on YouTube",
           previousImage: "Previous image",
-          nextImage: "Next image"
+          nextImage: "Next image",
+          quickPressTooltip: "Download quick press guide",
+          quickPressError: "Unable to prepare the quick press guide. Please try again."
         },
         pt: {
           videoFallback: "O seu navegador não suporta a etiqueta de vídeo.",
           spotify: "Höt Föxx no Spotify",
           youtube: "Höt Föxx no YouTube",
           previousImage: "Imagem anterior",
-          nextImage: "Imagem seguinte"
+          nextImage: "Imagem seguinte",
+          quickPressTooltip: "Descarregar o guia de imprensa",
+          quickPressError: "Não foi possível preparar o guia de imprensa. Tente novamente."
         },
         es: {
           videoFallback: "Tu navegador no admite la etiqueta de vídeo.",
           spotify: "Höt Föxx en Spotify",
           youtube: "Höt Föxx en YouTube",
           previousImage: "Imagen anterior",
-          nextImage: "Imagen siguiente"
+          nextImage: "Imagen siguiente",
+          quickPressTooltip: "Descargar la guía de prensa",
+          quickPressError: "No se pudo preparar la guía de prensa. Inténtalo de nuevo."
         }
       };
       const strings = staticTranslations[language] || staticTranslations.en;
@@ -465,6 +471,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (youtubeContact) youtubeContact.textContent = ` ${strings.youtube} `;
       document.querySelector(".arrow.left")?.setAttribute("aria-label", strings.previousImage);
       document.querySelector(".arrow.right")?.setAttribute("aria-label", strings.nextImage);
+      const quickPressButton = document.getElementById("quick-press-download");
+      if (quickPressButton) {
+        quickPressButton.dataset.tooltip = strings.quickPressTooltip;
+        quickPressButton.dataset.errorMessage = strings.quickPressError;
+        quickPressButton.setAttribute("aria-label", strings.quickPressTooltip);
+      }
       loadBookingTranslations(language);
       const bookingRider = document.getElementById("booking-rider");
       if (bookingRider) {
@@ -547,4 +559,97 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("DOMContentLoaded", function () {
       const selectedLanguage = localStorage.getItem('preferredLanguage') || 'en'; // Default to English
       reloadWithLanguage(selectedLanguage);
+    });
+
+    async function fetchQuickPressJson(path) {
+      const response = await fetch(path);
+      if (!response.ok) {
+        throw new Error(`Could not load ${path} (${response.status})`);
+      }
+      return response.json();
+    }
+
+    async function fetchQuickPressFile(path) {
+      const response = await fetch(path);
+      if (!response.ok) {
+        throw new Error(`Could not load ${path} (${response.status})`);
+      }
+      return response.blob();
+    }
+
+    function quickPressPlainText(content) {
+      const paragraphs = Array.isArray(content) ? content : [content];
+      const parser = new DOMParser();
+      return paragraphs
+        .map(paragraph => {
+          if (typeof paragraph !== "string") {
+            throw new Error("Quick press text contains an invalid paragraph.");
+          }
+          return parser.parseFromString(paragraph, "text/html").body.textContent.trim();
+        })
+        .filter(Boolean)
+        .join("\r\n\r\n");
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const button = document.getElementById("quick-press-download");
+      const status = document.getElementById("quick-press-status");
+      const imagePaths = [
+        "Images/Gallery/4.jpg",
+        "Images/Gallery/6.png",
+        "Images/Gallery/3.jpg"
+      ];
+
+      button.addEventListener("click", async function () {
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        status.textContent = "";
+
+        try {
+          if (!window.JSZip) {
+            throw new Error("The ZIP generator is unavailable.");
+          }
+
+          const language = ["en", "pt", "es"].includes(document.documentElement.lang)
+            ? document.documentElement.lang
+            : "en";
+          const [bio, newsTitle, newsContent, ...images] = await Promise.all([
+            fetchQuickPressJson("Bio/text.json"),
+            fetchQuickPressJson("News/text_title.json"),
+            fetchQuickPressJson("News/text_content.json"),
+            ...imagePaths.map(fetchQuickPressFile)
+          ]);
+          const localized = translations => {
+            const value = translations[language] || translations.en;
+            if (value === undefined) {
+              throw new Error(`No quick press translation available for ${language}.`);
+            }
+            return value;
+          };
+
+          const zip = new window.JSZip();
+          zip.file("Bio.txt", `${quickPressPlainText(localized(bio))}\r\n`);
+          zip.file(
+            "News.txt",
+            `${quickPressPlainText(localized(newsTitle))}\r\n\r\n${quickPressPlainText(localized(newsContent))}\r\n`
+          );
+          imagePaths.forEach((path, index) => zip.file(path, images[index]));
+
+          const archive = await zip.generateAsync({ type: "blob" });
+          const downloadUrl = URL.createObjectURL(archive);
+          const downloadLink = document.createElement("a");
+          downloadLink.href = downloadUrl;
+          downloadLink.download = "hot-foxx-quick-press-guide.zip";
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          downloadLink.remove();
+          window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+        } catch (error) {
+          console.error("Error creating the quick press guide:", error);
+          status.textContent = button.dataset.errorMessage;
+        } finally {
+          button.disabled = false;
+          button.removeAttribute("aria-busy");
+        }
+      });
     });

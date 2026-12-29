@@ -1312,6 +1312,85 @@ button:hover {
   text-align: center;
 }
 
+.quick-press-control {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1100;
+}
+
+.quick-press-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #f21e37;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #f21e37;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.quick-press-button:hover,
+.quick-press-button:focus-visible {
+  background: rgba(0, 0, 0, 0.95);
+  transform: scale(1.08);
+}
+
+.quick-press-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.quick-press-button::after {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: 50%;
+  padding: 8px 10px;
+  border: 1px solid #f21e37;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  content: attr(data-tooltip);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-4px, 50%);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.quick-press-button:hover::after,
+.quick-press-button:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 50%);
+}
+
+.quick-press-status {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: 0;
+  width: max-content;
+  max-width: min(70vw, 360px);
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.9);
+  color: #ffb7c0;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.quick-press-status:empty {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .booking-section .image-align {
     display: none;
